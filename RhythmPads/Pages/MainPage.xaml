@@ -1,0 +1,443 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RhythmPads.Pages.MainPage"
+    BackgroundColor="#0B0D14"
+    Title="RhythmPads">
+
+    <Grid
+        RowDefinitions="Auto,Auto,*,Auto"
+        Padding="16,24,16,20"
+        RowSpacing="14">
+
+        <!-- 1. ENCABEZADO Y MARCADOR (HUD) -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,*">
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Start">
+                <Label
+                    Text="PUNTOS"
+                    TextColor="#7A8299"
+                    FontSize="11"
+                    FontAttributes="Bold" />
+                <Label
+                    x:Name="ScoreLabel"
+                    Text="0000"
+                    TextColor="White"
+                    FontSize="22"
+                    FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center">
+                <Label
+                    Text="RHYTHM PADS"
+                    TextColor="#00F0FF"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="CALIFORNIA LOVE · 92 BPM"
+                    TextColor="#5C647A"
+                    FontSize="10"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                <Label
+                    Text="COMBO"
+                    TextColor="#7A8299"
+                    FontSize="11"
+                    FontAttributes="Bold"
+                    HorizontalOptions="End" />
+                <Label
+                    x:Name="ComboLabel"
+                    Text="x1"
+                    TextColor="#39FF14"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    HorizontalOptions="End" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- 2. BARRA DE EVALUACIÓN, ANTICIPACIÓN Y PULSO -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="#131724"
+            Stroke="#232A3D"
+            StrokeThickness="1.5"
+            Padding="14,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    x:Name="FeedbackLabel"
+                    Text="CARGANDO AUDIOS..."
+                    TextColor="#00F0FF"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+                <Label
+                    x:Name="SequenceHintLabel"
+                    Text="Preparando los 6 instrumentos..."
+                    TextColor="#9AA3BA"
+                    FontSize="12"
+                    HorizontalOptions="Center" />
+                <!-- Barra visual del pulso (Beat Bar) -->
+                <Grid HeightRequest="4" BackgroundColor="#1F2638">
+                    <BoxView
+                        x:Name="BeatPulseBar"
+                        Color="#00F0FF"
+                        AnchorX="0"
+                        ScaleX="0" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- 3. CUADRÍCULA DE 6 PADS INTERACTIVOS (2 COLUMNAS x 3 FILAS) -->
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*,*"
+            RowDefinitions="*,*,*"
+            ColumnSpacing="12"
+            RowSpacing="12">
+
+            <!-- PAD 01: BATERÍA -->
+            <Border
+                x:Name="PadBorder1"
+                Grid.Row="0"
+                Grid.Column="0"
+                BackgroundColor="#141824"
+                Stroke="#1E3A47"
+                StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <BoxView
+                        x:Name="PadFill1"
+                        Color="#00F0FF"
+                        Opacity="0.30"
+                        AnchorY="1"
+                        ScaleY="0" />
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="14">
+                        <Label
+                            x:Name="PadBadge1"
+                            Grid.Row="0"
+                            Text="01 · LISTO"
+                            TextColor="#00F0FF"
+                            FontSize="11"
+                            FontAttributes="Bold" />
+                        <Label
+                            Grid.Row="1"
+                            Text="BATERÍA"
+                            TextColor="White"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="PadDuration1"
+                            Grid.Row="2"
+                            Text="GOLPE RÁPIDO"
+                            TextColor="#6E7A94"
+                            FontSize="10"
+                            FontAttributes="Bold" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                Grid.Row="0"
+                Grid.Column="0"
+                ClassId="0"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                CornerRadius="18"
+                Pressed="OnPadPressed"
+                Released="OnPadReleased" />
+
+            <!-- PAD 02: PIANO -->
+            <Border
+                x:Name="PadBorder2"
+                Grid.Row="0"
+                Grid.Column="1"
+                BackgroundColor="#141824"
+                Stroke="#471E35"
+                StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <BoxView
+                        x:Name="PadFill2"
+                        Color="#FF2A85"
+                        Opacity="0.30"
+                        AnchorY="1"
+                        ScaleY="0" />
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="14">
+                        <Label
+                            x:Name="PadBadge2"
+                            Grid.Row="0"
+                            Text="02 · LISTO"
+                            TextColor="#FF2A85"
+                            FontSize="11"
+                            FontAttributes="Bold" />
+                        <Label
+                            Grid.Row="1"
+                            Text="PIANO"
+                            TextColor="White"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="PadDuration2"
+                            Grid.Row="2"
+                            Text="TOQUE / HOLD"
+                            TextColor="#6E7A94"
+                            FontSize="10"
+                            FontAttributes="Bold" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                Grid.Row="0"
+                Grid.Column="1"
+                ClassId="1"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                CornerRadius="18"
+                Pressed="OnPadPressed"
+                Released="OnPadReleased" />
+
+            <!-- PAD 03: TECLADO 1 -->
+            <Border
+                x:Name="PadBorder3"
+                Grid.Row="1"
+                Grid.Column="0"
+                BackgroundColor="#141824"
+                Stroke="#204724"
+                StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <BoxView
+                        x:Name="PadFill3"
+                        Color="#39FF14"
+                        Opacity="0.30"
+                        AnchorY="1"
+                        ScaleY="0" />
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="14">
+                        <Label
+                            x:Name="PadBadge3"
+                            Grid.Row="0"
+                            Text="03 · LISTO"
+                            TextColor="#39FF14"
+                            FontSize="11"
+                            FontAttributes="Bold" />
+                        <Label
+                            Grid.Row="1"
+                            Text="TECLADO 1"
+                            TextColor="White"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="PadDuration3"
+                            Grid.Row="2"
+                            Text="MANTENER"
+                            TextColor="#6E7A94"
+                            FontSize="10"
+                            FontAttributes="Bold" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                Grid.Row="1"
+                Grid.Column="0"
+                ClassId="2"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                CornerRadius="18"
+                Pressed="OnPadPressed"
+                Released="OnPadReleased" />
+
+            <!-- PAD 04: TECLADO -->
+            <Border
+                x:Name="PadBorder4"
+                Grid.Row="1"
+                Grid.Column="1"
+                BackgroundColor="#141824"
+                Stroke="#4A2E19"
+                StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <BoxView
+                        x:Name="PadFill4"
+                        Color="#FF7A00"
+                        Opacity="0.30"
+                        AnchorY="1"
+                        ScaleY="0" />
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="14">
+                        <Label
+                            x:Name="PadBadge4"
+                            Grid.Row="0"
+                            Text="04 · LISTO"
+                            TextColor="#FF7A00"
+                            FontSize="11"
+                            FontAttributes="Bold" />
+                        <Label
+                            Grid.Row="1"
+                            Text="TECLADO"
+                            TextColor="White"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="PadDuration4"
+                            Grid.Row="2"
+                            Text="MANTENER"
+                            TextColor="#6E7A94"
+                            FontSize="10"
+                            FontAttributes="Bold" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                Grid.Row="1"
+                Grid.Column="1"
+                ClassId="3"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                CornerRadius="18"
+                Pressed="OnPadPressed"
+                Released="OnPadReleased" />
+
+            <!-- PAD 05: TECLADO 2 -->
+            <Border
+                x:Name="PadBorder5"
+                Grid.Row="2"
+                Grid.Column="0"
+                BackgroundColor="#141824"
+                Stroke="#35204D"
+                StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <BoxView
+                        x:Name="PadFill5"
+                        Color="#B84DFF"
+                        Opacity="0.30"
+                        AnchorY="1"
+                        ScaleY="0" />
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="14">
+                        <Label
+                            x:Name="PadBadge5"
+                            Grid.Row="0"
+                            Text="05 · LISTO"
+                            TextColor="#B84DFF"
+                            FontSize="11"
+                            FontAttributes="Bold" />
+                        <Label
+                            Grid.Row="1"
+                            Text="TECLADO 2"
+                            TextColor="White"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="PadDuration5"
+                            Grid.Row="2"
+                            Text="MANTENER"
+                            TextColor="#6E7A94"
+                            FontSize="10"
+                            FontAttributes="Bold" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                Grid.Row="2"
+                Grid.Column="0"
+                ClassId="4"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                CornerRadius="18"
+                Pressed="OnPadPressed"
+                Released="OnPadReleased" />
+
+            <!-- PAD 06: TROMPETA -->
+            <Border
+                x:Name="PadBorder6"
+                Grid.Row="2"
+                Grid.Column="1"
+                BackgroundColor="#141824"
+                Stroke="#47421B"
+                StrokeThickness="2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid>
+                    <BoxView
+                        x:Name="PadFill6"
+                        Color="#FFE600"
+                        Opacity="0.30"
+                        AnchorY="1"
+                        ScaleY="0" />
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="14">
+                        <Label
+                            x:Name="PadBadge6"
+                            Grid.Row="0"
+                            Text="06 · LISTO"
+                            TextColor="#FFE600"
+                            FontSize="11"
+                            FontAttributes="Bold" />
+                        <Label
+                            Grid.Row="1"
+                            Text="TROMPETA"
+                            TextColor="White"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="PadDuration6"
+                            Grid.Row="2"
+                            Text="MANTENER"
+                            TextColor="#6E7A94"
+                            FontSize="10"
+                            FontAttributes="Bold" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                Grid.Row="2"
+                Grid.Column="1"
+                ClassId="5"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                CornerRadius="18"
+                Pressed="OnPadPressed"
+                Released="OnPadReleased" />
+
+        </Grid>
+
+        <!-- 4. BOTÓN PARA INICIAR / DETENER LA SECUENCIA SINCRONIZADA -->
+        <Button
+            x:Name="PlaySongButton"
+            Grid.Row="3"
+            Text="INICIAR SECUENCIA · CALIFORNIA LOVE"
+            BackgroundColor="#1A2236"
+            TextColor="#39FF14"
+            BorderColor="#39FF14"
+            BorderWidth="1.5"
+            FontSize="13"
+            FontAttributes="Bold"
+            CornerRadius="14"
+            HeightRequest="48"
+            Clicked="OnPlaySongClicked" />
+
+    </Grid>
+
+</ContentPage>
